@@ -10,7 +10,7 @@ One short Solana price call for the lowest SOL price in the next 24 hours — a 
 
 > SOL 24h low $51.96: SOL lags BTC's +1.2% bounce, down 19% on the week, breaks the Dec 4 $52.10 flush low.
 
-108 characters, one line, no trailing newline — inside the 1–180 character gate.
+105 characters, one line, no trailing newline — inside the 1–180 character gate.
 
 ## Why this call
 
