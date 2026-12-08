@@ -11,7 +11,7 @@
 // call is bolder and names the exact level it breaks.
 //
 // Fixed string, deterministic: no network, no randomness, no clock.
-// 108 characters on one line, inside the 1-180 gate.
+// 105 characters on one line, inside the 1-180 gate.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -41,5 +41,9 @@ writeFileSync(outPath, CALL, "utf8");
 
 const saved = readFileSync(outPath, "utf8");
 if (saved !== CALL) throw new Error("entry.txt does not match the forecast");
+if (Buffer.byteLength(saved) !== Buffer.byteLength(CALL))
+  throw new Error(
+    `entry.txt byte length ${Buffer.byteLength(saved)} != forecast ${Buffer.byteLength(CALL)}`,
+  );
 const savedProblem = gateCheck(saved);
 if (savedProblem) throw new Error(`saved entry fails the gate: ${savedProblem}`);
